@@ -1,17 +1,25 @@
 <div align="center">
 
+<img src="frontend/public/hero-graph.jpg" alt="NexusGraph AI — 3D Knowledge Graph Architecture" width="100%" />
+
+<br />
+
 # NexusGraph AI
 
 **Beyond Retrieval. Connected Intelligence.**
 
-*An Explainable Multi-Hop Graph Retrieval-Augmented Generation (GraphRAG) System*
+*An Explainable Multi-Hop Graph Retrieval-Augmented Generation (GraphRAG) Platform with PDF Scanning, Query-Built Graphs, and Interactive 3D Global Earth*
 
-![Python](https://img.shields.io/badge/Python-3.12-E0A04A?style=flat-square&labelColor=070605)
-![FastAPI](https://img.shields.io/badge/FastAPI-Modular_Monolith-E0A04A?style=flat-square&labelColor=070605)
-![Next.js](https://img.shields.io/badge/Next.js-15_App_Router-E9E2D3?style=flat-square&labelColor=070605)
-![Neo4j](https://img.shields.io/badge/Neo4j-2026_Community-9DB5A6?style=flat-square&labelColor=070605)
-![Supabase](https://img.shields.io/badge/Auth-Supabase-B04A5C?style=flat-square&labelColor=070605)
-![License](https://img.shields.io/badge/Budget-Zero_Cost_Local-E9E2D3?style=flat-square&labelColor=070605)
+[![Python](https://img.shields.io/badge/Python-3.12-E0A04A?style=flat-square&labelColor=070605)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Modular_Monolith-E0A04A?style=flat-square&labelColor=070605)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-15_App_Router-E9E2D3?style=flat-square&labelColor=070605)](https://nextjs.org/)
+[![Neo4j](https://img.shields.io/badge/Neo4j-2026_CYPHER_25-9DB5A6?style=flat-square&labelColor=070605)](https://neo4j.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth_&_Locations-B04A5C?style=flat-square&labelColor=070605)](https://supabase.com/)
+[![Tests](https://img.shields.io/badge/pytest-7%2F7_passing-9DB5A6?style=flat-square&labelColor=070605)](#verified-local-test-results)
+
+<br />
+
+<img src="frontend/public/ai-mascot.jpg" alt="NexusGraph AI Companion" width="140" />
 
 </div>
 
@@ -20,59 +28,60 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Core Capabilities](#core-capabilities)
+- [What Makes NexusGraph Different](#what-makes-nexusgraph-different)
 - [System Architecture](#system-architecture)
-- [Indexing Pipeline](#indexing-pipeline)
+- [Indexing & PDF Upload Pipeline](#indexing--pdf-upload-pipeline)
 - [Multi-Hop Query Pipeline](#multi-hop-query-pipeline)
 - [Knowledge Graph Schema](#knowledge-graph-schema)
+- [Sample Test Questions (12 Multi-Field Cases)](#sample-test-questions-12-multi-field-cases)
 - [Project Roadmap](#project-roadmap)
-- [UI Design System (Noir)](#ui-design-system-noir)
+- [Noir UI Design System](#noir-ui-design-system)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [API Reference](#api-reference)
 - [Quick Start (Windows PowerShell)](#quick-start-windows-powershell)
+- [Supabase Setup (Auth & Live Locations)](#supabase-setup-auth--live-locations)
 - [Environment Variables](#environment-variables)
-- [Dataset & Scientific Evaluation](#dataset--scientific-evaluation)
-- [Testing & Security](#testing--security)
+- [Verified Local Test Results](#verified-local-test-results)
 - [Documentation Links](#documentation-links)
-- [Limitations & Future Work](#limitations--future-work)
+- [Security & Limitations](#security--limitations)
 
 ---
 
 ## Overview
 
-Traditional Retrieval-Augmented Generation (RAG) relies solely on flat vector similarity search. When a question requires connecting facts spread across **multiple documents** (*multi-hop reasoning*), plain vector retrieval often misses the bridging context.
+Traditional Retrieval-Augmented Generation (RAG) relies solely on flat vector similarity search. When a question requires connecting facts distributed across **multiple documents** (*multi-hop reasoning*), plain vector retrieval often misses the bridging context.
 
-**NexusGraph AI** transforms unstructured documents (HotpotQA distractor benchmark) into a deduplicated **Neo4j knowledge graph** and unifies:
+**NexusGraph AI** transforms unstructured documents and user-uploaded PDFs into a unified **Neo4j 2026 knowledge graph**, combining:
 
-1. **Semantic Vector Retrieval** (`all-MiniLM-L6-v2`, 384-dim cosine similarity)
-2. **Entity Linking & Bounded 1–2 Hop Graph Traversal**
+1. **Semantic Vector Retrieval** (`all-MiniLM-L6-v2`, 384-dim cosine similarity via `CYPHER 25 SEARCH`)
+2. **Lucene-Safe Entity Linking & Bounded 1–2 Hop Graph Traversal**
 3. **Reciprocal Rank Fusion (RRF)** to merge vector and graph candidates
 4. **Cross-Encoder Reranking** (`ms-marco-MiniLM-L-6-v2`)
-5. **Grounded LLM Generation** with strict citation ID validation and prompt-injection resistance
+5. **Grounded Answer Generation** (Google Gemini primary, plus automatic `local-extractive:v1` fallback when no API key is set) with strict citation ID validation
 
-Every answer returns:
-- Concise grounded final answer
-- Validated chunk citations & expandable supporting passages
-- Actual retrieved graph entities, relationships, and multi-hop paths
-- Retrieval mode (`vector`, `vector_rerank`, `graphrag`)
-- Evidence sufficiency status (`sufficient`, `partial`, `insufficient`, `conflicting`)
-- Latency (`ms`), token usage, and transparent fallback status
+Every response includes:
+- Grounded final answer & evidence sufficiency status (`sufficient`, `partial`, `insufficient`, `conflicting`)
+- Validated chunk citations, similarity/rerank scores & expandable passages
+- **Query-Built Dynamic Knowledge Graph** (Cytoscape.js) with linked entities & verbatim relationship evidence spans
+- **Interactive 3D Global Earth** plotting geographic entities, geodesic arcs, and optional live GPS user location
+- Retrieval mode, latency (`ms`), token usage & transparent fallback reporting
 
 ---
 
-## Core Capabilities
+## What Makes NexusGraph Different
 
-| Capability | Description |
+| Feature | Details |
 |---|---|
-| **3 Comparable Retrieval Systems** | Plain Vector RAG (A), Vector + Cross-Encoder Reranker (B), and Hybrid GraphRAG (C) |
-| **Explainable Citations** | Every returned citation ID is post-validated against the actually retrieved context chunks |
-| **Evidence-Verified Extraction** | LLM-extracted relations are rejected unless their verbatim `evidence_span` exists in the source chunk |
-| **Conservative Entity Resolution** | Unicode/case/punctuation normalization, alias lookup, entity-type compatibility, and RapidFuzz matching |
-| **SQLite Extraction Cache** | Checkpoints every chunk by `sha256(content_hash + model_id + prompt_version)` to save free-tier LLM quota |
-| **CPU-Optimized Inference** | Lazy-loaded singleton models tuned for Intel Core 5 / 16 GB RAM without requiring a GPU |
-| **Provider Abstraction** | Swap between Google Gemini (default), Groq, Ollama, or deterministic Mock mode via `.env` |
-| **Noir Research UI** | 9-page Next.js 15 App Router frontend with smoke flow-field canvas, 3D rotating topology, and Cytoscape.js |
+| **3 Comparable Retrieval Systems** | Plain Vector RAG (`A`), Vector + Cross-Encoder Reranker (`B`), and Hybrid GraphRAG (`C`) side-by-side on `/compare` |
+| **PDF / Document Upload & Scan** | Drag-and-drop `.pdf`, `.txt`, or `.md` on `/knowledge-base` or `/ask` — indexed into the same Neo4j graph so queries analyze **both** your PDF and reference docs |
+| **Query-Built Subgraph** | Typing any question on `/ask` or `/graph` dynamically rebuilds the Cytoscape.js knowledge graph around its real entities and relations |
+| **3D Global Earth + Live GPS** | Drag-to-rotate canvas globe with pulsing amber location pins, geodesic arcs, and **Share Live Location** persisted to Supabase (`public.user_locations`) |
+| **Interactive Walkthrough Player** | Video-style 5-chapter **How It Works** demo player (`Play / Pause / Restart`) using verified live outputs |
+| **Zero-Cost Offline Fallback** | `local-extractive:v1` extracts factual sentences from retrieved chunks when no `GEMINI_API_KEY` is configured — ignores placeholder keys automatically |
+| **Evidence-Verified Extraction** | Relations are rejected unless their verbatim `evidence_span` exists in the original chunk |
+| **SQLite Extraction Cache** | Persistent cache keyed by `sha256(content_hash + model_id + prompt_version)` to preserve free-tier LLM quota |
+| **Noir Editorial UI** | 9-page Next.js 15 frontend with bone/amber smoke flow-field canvas, cursor glow, 3D rotating topology, and floating companion mascot |
 
 ---
 
@@ -81,24 +90,24 @@ Every answer returns:
 ```mermaid
 flowchart TB
     subgraph Client["Frontend — Next.js 15 App Router (Port 3000)"]
-        UI["Noir Research UI\nOverview · Ask AI · Compare · Graph\nCorpus · Evaluation · Settings · Manifesto · Access"]
-        VIS["Interactive Layer\nSmoke Flow-Field Canvas · 3D Graph Topology · Cytoscape.js"]
+        UI["Noir Research Workbench (9 Pages)\nOverview · Ask AI · Compare · Graph · Corpus\nEvaluation · Settings · Manifesto · Access"]
+        VIS["Visual Layer\nSmoke Flow-Field · 3D Topology · Cytoscape.js\n3D Global Earth · How-It-Works Walkthrough"]
         UI --- VIS
     end
 
-    subgraph Auth["Authentication (Optional)"]
-        SUP["Supabase Auth\nEmail / Password"]
+    subgraph Cloud["Supabase (Optional Cloud Services)"]
+        AUTH["Supabase Auth\nSign In / Create Account"]
+        LOC[("public.user_locations\nLive GPS Coordinates")]
     end
 
     subgraph Backend["Backend — FastAPI Modular Monolith (Port 8000)"]
         API["Versioned REST API (/api/v1)"]
-        SEC["Security Middleware\nCORS · Admin Token · Pydantic Validation"]
-        RET["Retrieval Pipeline\nSystem A / System B / System C"]
+        SEC["Security & Validation\nCORS · Pydantic v2 · Admin Token"]
+        RET["Retrieval Engine\nVector · Rerank · Hybrid GraphRAG"]
         FUS["Reciprocal Rank Fusion (RRF)"]
-        GEN["Grounded Answer Generator\nStrict Citation Validation"]
-        ING["HotpotQA Ingestion & Chunking"]
-        EXT["Structured LLM Extraction"]
-        RES["Entity Resolution Engine"]
+        GEN["Grounded Answer Generator\nCitation Check + Extractive Fallback"]
+        UP["PDF / TXT / MD Ingestion\npypdf · Chunking · Heuristic/LLM Extract"]
+        RES["Entity Resolution\nType-Aware + Alias + RapidFuzz"]
         EVAL["Scientific Evaluation\nEM · Token F1 · SF Recall · Bootstrap CI"]
     end
 
@@ -109,19 +118,20 @@ flowchart TB
 
     subgraph LLM["LLM Provider Layer"]
         GEM["Google Gemini\n(Primary)"]
-        ALT["Groq / Ollama / Mock\n(Configurable)"]
+        EXT["local-extractive:v1\n(Offline Fallback)"]
     end
 
-    subgraph Storage["Persistence Layer"]
-        NEO[("Neo4j 2026 Community\nGraph + Full-Text + Vector Index")]
+    subgraph Storage["Primary Storage"]
+        NEO[("Neo4j 2026 Community\nCYPHER 25 Vector + Full-Text + Graph")]
         SQL[("SQLite Cache\nExtractions · Failures · Jobs")]
     end
 
     UI <-->|"HTTP / JSON"| API
-    UI -.->|"Auth Token"| SUP
+    UI -.->|"Auth"| AUTH
+    API -.->|"Save / Read GPS"| LOC
     API --> SEC
     SEC --> RET
-    SEC --> ING
+    SEC --> UP
     SEC --> EVAL
     RET --> EMB
     RET --> NEO
@@ -129,33 +139,31 @@ flowchart TB
     FUS --> RR
     RR --> GEN
     GEN --> GEM
-    GEN -.-> ALT
-    ING --> EXT
-    EXT --> SQL
-    EXT --> GEM
-    ING --> RES
+    GEN -.-> EXT
+    UP --> EMB
+    UP --> RES
+    UP --> SQL
     RES --> NEO
     EVAL --> RET
 ```
 
 ---
 
-## Indexing Pipeline
+## Indexing & PDF Upload Pipeline
 
 ```mermaid
 flowchart LR
-    A["HotpotQA Distractor\n(HF Datasets)"] --> B["Clean & Deduplicate\n(SHA-256 Content Hash)"]
-    B --> C["Sentence-Aware Chunking\n(Preserve sentence_ids)"]
-    C --> D["Batch Embeddings\n(all-MiniLM-L6-v2, 384d)"]
-    C --> E["Structured Extraction\n(Fixed Taxonomy + Cache)"]
-    E --> F["Evidence Span Check\n(Reject Fabricated Edges)"]
-    F --> G["Entity Resolution\n(Type + Alias + RapidFuzz)"]
-    D --> H[("Neo4j Upsert\nIdempotent MERGE")]
-    G --> H
-    H --> I["Indexes Ready\nVector + Full-Text + Constraints"]
+    A["Reference Corpus\n(HotpotQA / Multi-Field Seed)"] --> C["Clean & Deduplicate\n(SHA-256 Hash)"]
+    B["User Upload\n(.pdf / .txt / .md, ≤15 MB)"] --> C
+    C --> D["Sentence-Aware Chunking\n(Preserve sentence_ids)"]
+    D --> E["Batch Embeddings\n(all-MiniLM-L6-v2, 384d)"]
+    D --> F["Entity & Relation Extraction\n(LLM or Local Heuristic)"]
+    F --> G["Evidence Span Verification\n(Reject Fabricated Edges)"]
+    G --> H["Entity Resolution\n(Type + Alias + RapidFuzz)"]
+    E --> I[("Neo4j 2026 Upsert\nIdempotent MERGE")]
+    H --> I
+    I --> J["Shared Unified Index\nUser PDF + Reference Docs"]
 ```
-
-> **Data Isolation Rule:** Benchmark questions, ground-truth answers, and supporting-fact labels are stored strictly in `data/evaluation/` and are **never** attached to indexed documents or chunks.
 
 ---
 
@@ -164,35 +172,34 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor User
-    participant UI as Next.js Frontend
+    participant UI as Next.js (/ask or /graph)
     participant API as FastAPI /api/v1/ask
     participant Emb as all-MiniLM-L6-v2
     participant Neo as Neo4j 2026
     participant RR as Cross-Encoder
-    participant LLM as Gemini Provider
+    participant Gen as Gemini / Extractive
 
-    User->>UI: Submit question + mode (graphrag)
+    User->>UI: Type open-ended question (or click PDF + ask)
     UI->>API: POST /api/v1/ask
     API->>Emb: Encode question (384-dim)
     Emb-->>API: Query vector
-    API->>Neo: Modern Vector SEARCH (top-K chunks)
-    Neo-->>API: Vector candidates
-    API->>Neo: Full-text entity lookup
+    API->>Neo: CYPHER 25 VECTOR INDEX SEARCH (top-K chunks)
+    Neo-->>API: Vector candidates (user PDF + reference)
+    API->>Neo: Lucene-sanitized full-text entity lookup
     Neo-->>API: Seed entities
     alt Entities linked
-        API->>Neo: Bounded 1-2 hop expansion (capped fan-out)
-        Neo-->>API: Neighbors, relations & evidence chunks
+        API->>Neo: Bounded 1-2 hop traversal (capped fan-out)
+        Neo-->>API: Subgraph entities, relations & evidence spans
         API->>API: Reciprocal Rank Fusion (RRF)
-    else Linking empty
+    else No entity match
         API->>API: Graceful fallback to vector candidates
     end
     API->>RR: Rerank (question, chunk) pairs
-    RR-->>API: Sorted top-k chunks
-    API->>LLM: Grounded prompt (untrusted data rules)
-    LLM-->>API: JSON {answer, citations, evidence_status}
-    API->>API: Post-validate citation IDs
-    API-->>UI: Answer + citations + graph paths + latency
-    UI-->>User: Render answer, passages & paths
+    RR-->>API: Sorted top-k evidence chunks
+    API->>Gen: Generate grounded answer + citations
+    Gen-->>API: JSON {answer, citations, evidence_status}
+    API-->>UI: Answer + citations + subgraph + latency
+    UI-->>User: Render Answer, Cytoscape Graph & 3D Global Earth
 ```
 
 ---
@@ -208,7 +215,7 @@ erDiagram
     DOCUMENT {
         string id UK
         string title
-        string source
+        string source "local_demo_seed | hotpotqa_distractor | user_upload"
         string content_hash
     }
     CHUNK {
@@ -229,7 +236,7 @@ erDiagram
     }
     REL {
         string id UK
-        string type "BORN_IN|LOCATED_IN|DIRECTED_BY|..."
+        string type "BORN_IN|LOCATED_IN|DIRECTED_BY|CREATED_BY|..."
         string_array evidence_chunk_ids
         string_array evidence_spans
     }
@@ -237,63 +244,75 @@ erDiagram
 
 ---
 
+## Sample Test Questions (12 Multi-Field Cases)
+
+Paste any question below into **`http://localhost:3000/ask`** (with **GRAPHRAG** selected) or **`http://localhost:3000/graph`** (**Build Graph**) to verify grounded answers, dynamic graph construction, and **3D Global Earth** pins across all seeded fields:
+
+| # | Field | Question to Paste | Expected Answer Facts | Global Earth Pin(s) |
+| --- | --- | --- | --- | --- |
+| 1 | **Cinema + Geo (Multi-Hop)** | `In which country was the director of Inception born?` | Christopher Nolan directed Inception, was born in London, capital of England & the United Kingdom. | `London`, `United Kingdom`, `England` |
+| 2 | **Cinema** | `What production company produced both Inception and Interstellar?` | Syncopy (founded by Christopher Nolan and Emma Thomas). | `London` |
+| 3 | **AI & LLMs** | `Who introduced the Transformer architecture and in what paper?` | Researchers at Google Brain in 2017, in "Attention Is All You Need". | — |
+| 4 | **GraphRAG** | `Where does NexusGraph AI store embeddings and verified entities?` | Inside Neo4j, using 384-dimensional embeddings, RRF, and a Cross-Encoder. | — |
+| 5 | **Space & Tech (Multi-Hop)** | `Where was the founder of SpaceX born and educated?` | Elon Musk was born in Pretoria, South Africa and studied at University of Pennsylvania. | `South Africa`, `Pretoria`, `University of Pennsylvania`, `California` |
+| 6 | **Medicine & Biology** | `Who pioneered CRISPR-Cas9 gene editing and where did she work?` | Jennifer Doudna at UC Berkeley and Emmanuelle Charpentier (2020 Nobel Prize in Chemistry). | `UC Berkeley` |
+| 7 | **Architecture & History** | `Where is the Taj Mahal located and who commissioned it?` | In Agra, India (Yamuna River), commissioned in 1632 by Shah Jahan. | `Taj Mahal`, `Agra`, `India` |
+| 8 | **Cybersecurity & CS** | `Who published the RSA algorithm and what secures modern HTTPS?` | Ron Rivest, Adi Shamir, and Leonard Adleman at MIT (1977); public-key cryptography inside TLS. | `MIT` |
+| 9 | **Literature** | `Where was the Globe Theatre located and which tragedies did William Shakespeare write?` | London; Hamlet, Macbeth, and Romeo and Juliet. | `Globe Theatre`, `London`, `Stratford-upon-Avon` |
+| 10 | **Science** | `Where was Albert Einstein born and where did he work?` | Born in Ulm, Germany (1879); worked at Princeton University in New Jersey. | `Germany`, `Ulm`, `Princeton University`, `New Jersey` |
+| 11 | **Economics** | `How do supply and demand determine prices in competitive markets?` | Prices rise when demand exceeds supply and fall when supply exceeds demand until equilibrium. | — |
+| 12 | **Climate & Energy** | `How does solar energy convert sunlight into electricity?` | Using photovoltaic panels or concentrated solar thermal systems to reduce emissions. | — |
+
+---
+
 ## Project Roadmap
 
 ```mermaid
 flowchart LR
-    P0["Phase 0\nArchitecture &\nDocker"] --> P1["Phase 1\nHotpotQA &\nChunking"]
-    P1 --> P2["Phase 2\nEmbeddings &\nVector RAG"]
-    P2 --> P3["Phase 3\nKG Extraction\n& SQLite Cache"]
+    P0["Phase 0\nArchitecture\n& Docker"] --> P1["Phase 1\nCorpus & PDF\nIngestion"]
+    P1 --> P2["Phase 2\nEmbeddings &\nCYPHER 25 Search"]
+    P2 --> P3["Phase 3\nKG Extraction &\nSQLite Cache"]
     P3 --> P4["Phase 4\nEntity\nResolution"]
-    P4 --> P5["Phase 5\nNeo4j Schema\n& Vector SEARCH"]
-    P5 --> P6["Phase 6\nHybrid Graph\nRetrieval & RRF"]
-    P6 --> P7["Phase 7\nReranker &\nCitations"]
-    P7 --> P8["Phase 8\nQuestion\nDecomposition"]
-    P8 --> P9["Phase 9\nScientific\nEvaluation"]
-    P9 --> P10["Phase 10\nNoir UI &\nSupabase Auth"]
-    P10 --> P11["Phase 11\nFull Test Suite\n& Benchmarks"]
-    P11 --> P12["Phase 12\nCloud Deploy\n(AuraDB + Vercel)"]
+    P4 --> P5["Phase 5\nHybrid GraphRAG\n& RRF Fusion"]
+    P5 --> P6["Phase 6\nReranker &\nExtractive Fallback"]
+    P6 --> P7["Phase 7\nNoir UI & 3D\nGlobal Earth"]
+    P7 --> P8["Phase 8\nSupabase Auth &\nLive Locations"]
+    P8 --> P9["Phase 9\nFull HotpotQA\nBenchmarks"]
+    P9 --> P10["Phase 10\nCloud Deploy\n(AuraDB + Vercel)"]
 ```
 
-| Phase | Milestone | Status |
-|---|---|---|
-| **0–5** | Architecture, Docker, HotpotQA loader, Embeddings, Extraction + Cache, Entity Resolution, Neo4j schema | Implemented |
-| **6–7** | Hybrid GraphRAG traversal, RRF fusion, Cross-Encoder reranking, Grounded Answer Generator | Implemented |
-| **8** | Optional bounded multi-step question decomposition | Planned |
-| **9** | Evaluation metrics (EM, Token F1, SF Recall, Paired Bootstrap CI) | Implemented (Runner script next) |
-| **10** | Full 9-page Noir frontend, smoke canvas, 3D topology, Cytoscape.js, Supabase Login | Implemented |
-| **11** | Run full pytest suite + live HotpotQA 20/100 question benchmarks | Pending |
-| **12** | Public deployment (Vercel + Python host + Neo4j AuraDB Free) | Pending |
+| Milestone | Status |
+|---|---|
+| Neo4j 2026 (`CYPHER 25`) + Vector/Full-Text indexes + Multi-field seed corpus | Complete & Verified |
+| PDF / TXT / MD upload, detailed scan report & unified cross-corpus indexing | Complete & Verified |
+| Hybrid GraphRAG, RRF, Cross-Encoder, citation check & `local-extractive:v1` fallback | Complete & Verified |
+| 9-page Noir UI, smoke canvas, 3D topology, Cytoscape subgraph, walkthrough player | Complete |
+| 3D Global Earth location pins + live GPS + Supabase persistence | Complete (SQL schema provided) |
+| Full HotpotQA 20/100 question evaluation run & cloud deployment | Pending |
 
 ---
 
-## UI Design System (Noir)
+## Noir UI Design System
 
-The frontend follows a minimalist **Noir** editorial design language:
-
-| Token | Hex | Purpose |
+| Token | Hex | Usage |
 |---|---|---|
 | `--nr-black` | `#070605` | Page canvas background |
 | `--nr-ink` | `#0E0C0A` | Raised panels & cards |
-| `--nr-bone` | `#E9E2D3` | Primary typography & smoke particles (84%) |
+| `--nr-bone` | `#E9E2D3` | Primary typography & smoke flow-field (84%) |
 | `--nr-mute` | `#A8A196` | Secondary copy & metadata |
-| `--nr-amber` | `#E0A04A` | Single primary accent & amber smoke particles (16%) |
+| `--nr-amber` | `#E0A04A` | Single primary accent, CTAs, active pins & smoke (16%) |
 | `--nr-line` | `rgba(233,226,211,0.14)` | Structural 1px hairline dividers |
-| `--nr-sage` | `#9DB5A6` | Top-note atmospheric glow & positive states |
-| `--nr-rose` | `#B04A5C` | Heart-note atmospheric glow & error states |
-
-- **Typography**: Italic serif display (`Cormorant Garamond` / `Playfair Display` fallback stack) paired with uppercase tracked-out sans labels (`0.34em`) and monospace telemetry.
-- **Interactive Canvas**: Half-resolution flow-field smoke simulation with 240px tangential pointer swirl and particle respawns, plus a rotating 3D graph topology and Cytoscape.js subgraph explorer.
+| `--nr-sage` | `#9DB5A6` | Continents, locations & verified status |
+| `--nr-rose` | `#B04A5C` | Live user GPS pin & error states |
 
 ---
 
 ## Technology Stack
 
-- **Frontend**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Lucide React, Cytoscape.js, Recharts, Zod
-- **Backend**: Python 3.12, FastAPI, Pydantic v2, Pydantic Settings, Uvicorn, Official Neo4j Driver, HTTPX, RapidFuzz, Tenacity, Pytest
-- **AI Models (CPU-friendly)**: `sentence-transformers/all-MiniLM-L6-v2` (384-dim), `cross-encoder/ms-marco-MiniLM-L-6-v2`, Google Gemini (`GEMINI_MODEL`)
-- **Databases**: Neo4j 2026 Community Edition (Docker), SQLite (extraction cache & job checkpoints), Supabase (optional Auth)
-- **Infrastructure**: Docker Compose, separate backend/frontend Dockerfiles, persistent volumes
+- **Frontend**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Lucide React, Cytoscape.js, HTML5 Canvas (Smoke Flow-Field, 3D Topology, 3D Global Earth)
+- **Backend**: Python 3.12, FastAPI, Pydantic v2, Pydantic Settings, Uvicorn, Official Neo4j Driver, `pypdf`, `python-multipart`, HTTPX, RapidFuzz, Tenacity, Pytest
+- **AI Models (CPU-friendly)**: `sentence-transformers/all-MiniLM-L6-v2` (384-dim), `cross-encoder/ms-marco-MiniLM-L-6-v2`, Google Gemini (optional primary) + `local-extractive:v1` fallback
+- **Databases**: Neo4j 2026 Community Edition (Docker), SQLite (extraction cache & job checkpoints), Supabase (Auth + `user_locations`)
 
 ---
 
@@ -303,55 +322,64 @@ The frontend follows a minimalist **Noir** editorial design language:
 Graph-RAG/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                    # FastAPI app & /api/v1 routes
-│   │   ├── config.py                  # Pydantic Settings configuration
+│   │   ├── main.py                        # FastAPI app & /api/v1 endpoints
+│   │   ├── config.py                      # Pydantic Settings (loads .env & ../.env)
 │   │   ├── database/
-│   │   │   ├── neo4j_client.py        # Schema, MERGE, vector SEARCH, bounded expansion
-│   │   │   └── cache.py               # SQLite extraction cache & job persistence
-│   │   ├── providers/llm.py           # Gemini / Groq / Ollama / Mock abstraction
-│   │   ├── ingestion/hotpotqa.py      # Dataset download, dedup & sentence chunking
-│   │   ├── extraction/extractor.py    # Structured KG extraction + evidence validation
-│   │   ├── entity_resolution/resolver.py # Conservative type-aware entity resolution
+│   │   │   ├── neo4j_client.py            # CYPHER 25 vector SEARCH, Lucene-safe entity lookup
+│   │   │   └── cache.py                   # SQLite extraction cache & jobs
+│   │   ├── providers/llm.py               # Gemini / Groq / Ollama / local-extractive:v1
+│   │   ├── ingestion/
+│   │   │   ├── hotpotqa.py                # HotpotQA downloader & sentence chunking
+│   │   │   └── upload.py                  # PDF/TXT/MD scanner & heuristic extractor
+│   │   ├── extraction/extractor.py        # Structured KG extraction + evidence validation
+│   │   ├── entity_resolution/resolver.py  # Conservative type-aware entity resolution
 │   │   ├── retrieval/
-│   │   │   ├── fusion.py              # Reciprocal Rank Fusion (RRF)
-│   │   │   └── pipeline.py            # Vector, Vector+Rerank & GraphRAG pipelines
-│   │   ├── generation/answer_generator.py # Grounded answers & citation validation
-│   │   ├── evaluation/metrics.py      # EM, Token F1, SF Recall, Bootstrap CI
-│   │   ├── services/models.py         # Lazy singleton CPU embedding & reranker
-│   │   ├── schemas/models.py          # Pydantic request/response schemas
-│   │   ├── security/auth.py           # Admin token protection
-│   │   └── utils/text.py              # Normalization & stable hashing
-│   ├── scripts/ingest_hotpotqa.py     # Explicit CLI ingestion script
-│   ├── tests/test_core.py             # Deterministic unit tests
+│   │   │   ├── fusion.py                  # Reciprocal Rank Fusion (RRF)
+│   │   │   └── pipeline.py                # Vector, Vector+Rerank & GraphRAG pipelines
+│   │   ├── generation/answer_generator.py # Grounded answers, citations & fallback
+│   │   ├── evaluation/metrics.py          # EM, Token F1, SF Recall, Bootstrap CI
+│   │   ├── services/models.py             # Lazy CPU singleton models
+│   │   ├── schemas/models.py              # Pydantic v2 schemas
+│   │   ├── security/auth.py               # Admin token guard
+│   │   └── utils/text.py                  # Normalization & hashing
+│   ├── scripts/
+│   │   ├── seed_demo.py                   # 16-document multi-field graph seeder
+│   │   └── ingest_hotpotqa.py             # HotpotQA smoke/dev/test CLI
+│   ├── tests/test_core.py                 # 7 deterministic unit tests
 │   ├── requirements.txt
 │   └── Dockerfile
 ├── frontend/
 │   ├── app/
-│   │   ├── page.tsx                   # 01 Overview (Hero, 3D Graph, Telemetry)
-│   │   ├── ask/page.tsx               # 02 Ask AI Workbench
-│   │   ├── compare/page.tsx           # 03 Side-by-Side Comparison
-│   │   ├── graph/page.tsx             # 04 Interactive Cytoscape.js Graph Explorer
-│   │   ├── knowledge-base/page.tsx    # 05 Shared Corpus Summary
-│   │   ├── evaluation/page.tsx        # 06 Scientific Evaluation Ledger
-│   │   ├── settings/page.tsx          # 07 Safe Public Config
-│   │   ├── about/page.tsx             # 08 System Manifesto
-│   │   └── login/page.tsx             # 09 Supabase Authentication
+│   │   ├── page.tsx                       # 01 Overview + Demo Walkthrough
+│   │   ├── ask/page.tsx                   # 02 Ask AI + PDF Upload + Subgraph + 3D Earth
+│   │   ├── compare/page.tsx               # 03 Side-by-Side 3-System Comparison
+│   │   ├── graph/page.tsx                 # 04 Query-to-Graph + 3D Global Earth
+│   │   ├── knowledge-base/page.tsx        # 05 Corpus + PDF Upload + Document List
+│   │   ├── evaluation/page.tsx            # 06 Scientific Evaluation Ledger
+│   │   ├── settings/page.tsx              # 07 Safe Public Config
+│   │   ├── about/page.tsx                 # 08 System Manifesto
+│   │   └── login/page.tsx                 # 09 Supabase Auth (Sign In / Create Account)
 │   ├── components/
-│   │   ├── layout/                    # Sidebar, FloatingWebBg, CursorGlow, FloatingMascot
-│   │   └── graph/Hero3DGraph.tsx      # 3D rotating knowledge graph sphere
-│   ├── lib/api.ts                     # Fetch helpers
-│   ├── public/                        # Generated 3D hero artwork & companion mascot
-│   ├── package.json
+│   │   ├── graph/
+│   │   │   ├── Hero3DGraph.tsx            # 3D rotating topology sphere
+│   │   │   ├── DynamicSubgraph.tsx        # Cytoscape.js query subgraph
+│   │   │   └── GlobalEarthMap.tsx         # 3D Global Earth + live GPS pins
+│   │   ├── upload/DocumentUploadPanel.tsx # Drag-and-drop PDF/TXT/MD scanner
+│   │   └── layout/                        # Sidebar, FloatingWebBg, CursorGlow, Mascot, Demo
+│   ├── public/
+│   │   ├── hero-graph.jpg                 # 3D knowledge graph artwork
+│   │   └── ai-mascot.jpg                  # Floating AI companion mascot
 │   └── Dockerfile
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── IMPLEMENTATION_PLAN.md
 │   ├── TECHNICAL_DECISIONS.md
-│   └── INTERVIEW_GUIDE.md
+│   ├── INTERVIEW_GUIDE.md
+│   └── SUPABASE_SCHEMA.sql                # One-time SQL for public.user_locations
 ├── docker-compose.yml
-├── .env.example                       # Safe placeholders only
-├── .gitignore                         # Excludes .env, .env.local, caches & secrets
-├── run.md                             # Beginner-friendly Windows PowerShell guide
+├── .env.example
+├── .gitignore
+├── run.md
 └── README.md
 ```
 
@@ -359,132 +387,115 @@ Graph-RAG/
 
 ## API Reference
 
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/api/v1/health` | Public | Neo4j connectivity, LLM provider, model status |
-| `GET` | `/api/v1/stats` | Public | Document, chunk, entity, relation counts & taxonomy |
-| `GET` | `/api/v1/config/public` | Public | Safe read-only runtime configuration |
-| `POST` | `/api/v1/ask` | Public | Query using `vector`, `vector_rerank`, or `graphrag` |
-| `POST` | `/api/v1/compare` | Public | Run all 3 systems side by side (+ optional EM/F1) |
-| `GET` | `/api/v1/graph` | Public | Bounded subgraph (`limit`, `entity_type`) |
-| `GET` | `/api/v1/graph/entities` | Public | Full-text entity search |
-| `POST` | `/api/v1/ingestion/jobs` | Admin | Queue ingestion job (`X-Admin-Token`) |
-| `GET` | `/api/v1/ingestion/jobs/{id}` | Public | Inspect ingestion job status |
-| `POST` | `/api/v1/evaluation/jobs` | Admin | Queue evaluation job (`X-Admin-Token`) |
-| `GET` | `/api/v1/evaluation/results` | Public | Load `results/latest/metrics.json` |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/v1/health` | Neo4j connectivity, LLM provider, model status |
+| `GET` | `/api/v1/stats` | Document, chunk, entity, relation counts & taxonomy |
+| `GET` | `/api/v1/config/public` | Safe read-only runtime configuration |
+| `POST` | `/api/v1/ask` | Query using `vector`, `vector_rerank`, or `graphrag` |
+| `POST` | `/api/v1/compare` | Side-by-side comparison across all 3 retrieval systems |
+| `GET` | `/api/v1/graph` | Bounded Neo4j subgraph (`limit`, `entity_type`) |
+| `GET` | `/api/v1/graph/entities` | Lucene-sanitized full-text entity search |
+| `GET` | `/api/v1/documents` | List indexed documents (`user_upload` + reference) |
+| `POST` | `/api/v1/documents/upload` | Upload & scan `.pdf`, `.txt`, `.md` into Neo4j |
+| `GET` | `/api/v1/locations` | Fetch saved user locations from Supabase |
+| `POST` | `/api/v1/locations` | Save live user GPS location into Supabase |
+| `GET` | `/api/v1/evaluation/results` | Load `results/latest/metrics.json` |
 
 ---
 
 ## Quick Start (Windows PowerShell)
 
-### 1. Clone & Configure Environment
-
 ```powershell
+# 1. Clone & configure env
 git clone https://github.com/08DevashishSrivastava/Graph-RAG.git
 cd Graph-RAG
 Copy-Item .env.example .env
-```
 
-Edit `.env` and add your `GEMINI_API_KEY` (and optional Supabase URL/key).
-
-### 2. Start Services
-
-**Option A — Docker Compose (Recommended):**
-```powershell
-docker compose up --build
-```
-
-**Option B — Local Dev (Neo4j in Docker, App on Host):**
-```powershell
-# Start Neo4j
+# 2. Start Neo4j
 docker compose up -d neo4j
 
-# Backend
+# 3. Install backend & seed 16-document multi-field corpus
 cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+$env:NEO4J_URI="bolt://localhost:7687"
+python scripts/seed_demo.py
 
-# Frontend (new terminal)
+# 4. Run backend
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# 5. In a new terminal, start frontend
 cd frontend
 npm install
 npm run dev
 ```
 
-### 3. Ingest Smoke Dataset (5 Questions)
-
-```powershell
-python backend\scripts\ingest_hotpotqa.py --split smoke --sample-size 5 --seed 42
-```
-
-### 4. Open Local URLs
-
+Local URLs:
 - **Frontend**: `http://localhost:3000`
-- **Backend API**: `http://localhost:8000`
-- **Swagger Docs**: `http://localhost:8000/docs`
+- **Ask AI + PDF Upload + 3D Earth**: `http://localhost:3000/ask`
+- **Graph Explorer + 3D Earth**: `http://localhost:3000/graph`
+- **Backend Swagger Docs**: `http://localhost:8000/docs`
 - **Neo4j Browser**: `http://localhost:7474`
+
+---
+
+## Supabase Setup (Auth & Live Locations)
+
+1. Copy your Supabase URL and publishable key into `.env` and `frontend/.env.local` (both are gitignored).
+2. Open **Supabase Dashboard → SQL Editor**, paste [`docs/SUPABASE_SCHEMA.sql`](docs/SUPABASE_SCHEMA.sql), and click **Run** once to create `public.user_locations`.
+3. Under **Authentication → URL Configuration**, set your Site URL and Redirect URLs before deploying publicly.
 
 ---
 
 ## Environment Variables
 
-> **Security Note:** Real `.env` and `frontend/.env.local` files are strictly excluded via [`.gitignore`](.gitignore) and are never pushed to GitHub. Only [`.env.example`](.env.example) is tracked.
+> Real `.env` and `frontend/.env.local` files are strictly excluded via [`.gitignore`](.gitignore) and never committed to GitHub.
 
 | Variable | Description | Default |
 |---|---|---|
 | `NEO4J_URI` | Neo4j Bolt URI | `bolt://neo4j:7687` |
-| `NEO4J_USERNAME` | Neo4j user | `neo4j` |
+| `NEO4J_USERNAME` | Neo4j username | `neo4j` |
 | `NEO4J_PASSWORD` | Neo4j password | *(set in `.env`)* |
 | `LLM_PROVIDER` | `gemini` \| `groq` \| `ollama` \| `mock` | `gemini` |
-| `GEMINI_API_KEY` | Google AI Studio API key | *(set in `.env`)* |
+| `GEMINI_API_KEY` | Optional Google AI Studio API key | *(auto-falls back if placeholder)* |
 | `GEMINI_MODEL` | Gemini model supporting JSON output | `gemini-2.5-flash` |
-| `ADMIN_API_TOKEN` | Token protecting mutation endpoints | *(change in `.env`)* |
-| `NEXT_PUBLIC_API_URL` | FastAPI base URL for frontend | `http://localhost:8000/api/v1` |
-| `NEXT_PUBLIC_SUPABASE_URL` | Optional Supabase project URL | *(set in `.env.local`)* |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional Supabase publishable key | *(set in `.env.local`)* |
+| `SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL` | Optional Supabase project URL | *(set in `.env`)* |
+| `SUPABASE_KEY` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional Supabase publishable key | *(set in `.env`)* |
+| `NEXT_PUBLIC_API_URL` | FastAPI base URL | `http://localhost:8000/api/v1` |
 
 ---
 
-## Dataset & Scientific Evaluation
+## Verified Local Test Results
 
-- **Primary Benchmark**: HotpotQA distractor split (deterministic seeds).
-- **Controlled Splits**: Smoke (`5` questions), Development (`20`), Full (`100–200`).
-- **Metrics**: HotpotQA-normalized Exact Match (EM), Token-level F1, sentence-level supporting-fact recall, all-support recall, P50/P95 latency, and paired bootstrap 95% confidence intervals.
-- **Fairness**: All three retrieval systems share the exact same corpus, embedding model, LLM generator, and context token budget.
-
----
-
-## Testing & Security
-
-- **Run unit tests:**
-  ```powershell
-  python -m pytest backend/tests/test_core.py -v
-  ```
-- **Security Controls:**
-  - Parameterized Cypher queries everywhere (no user input interpolated into Cypher)
-  - Prompt-injection resistant system prompts treating retrieved chunks as untrusted data
-  - Strict citation ID post-validation
-  - Admin token protection (`X-Admin-Token`) & `PUBLIC_DEMO_MODE` switch
-  - Environment-based secret management with `.env` / `.env.local` excluded in `.gitignore`
+- **Unit Tests**: `python -m pytest backend/tests/test_core.py -v` → **`7 passed in 0.86s`**
+- **Seeded Neo4j Graph** (`backend/scripts/seed_demo.py`):
+  - `documents`: **16** · `chunks`: **16** · `entities`: **53** · `relations`: **41** (7 duplicates merged)
+  - Taxonomy: `CONCEPT: 16`, `ORGANIZATION: 12`, `LOCATION: 9`, `WORK: 8`, `PERSON: 8`
+- **Live `POST /api/v1/ask` (`graphrag`)** on `"In which country was the director of Inception born?"`:
+  - `fallback_status`: `null` · `evidence_status`: `sufficient` · `citations`: `["chunk_85b2b4a93acc22bc"]`
+  - `graph_paths`: `Inception —[DIRECTED_BY]→ Christopher Nolan`, `Inception —[RELATED_TO]→ Warner Bros. Pictures`
+- **Live `GET /api/v1/documents`**: Returned all **16** indexed reference documents.
 
 ---
 
 ## Documentation Links
 
 - [Architecture Specification](docs/ARCHITECTURE.md)
-- [Implementation Plan & Checklist](docs/IMPLEMENTATION_PLAN.md)
+- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
 - [Technical Decisions (Hinglish)](docs/TECHNICAL_DECISIONS.md)
 - [Technical Interview Guide](docs/INTERVIEW_GUIDE.md)
+- [Supabase Locations SQL Schema](docs/SUPABASE_SCHEMA.sql)
 - [Beginner Run Guide (`run.md`)](run.md)
 
 ---
 
-## Limitations & Future Work
+## Security & Limitations
 
+- Parameterized Cypher everywhere; no user text interpolated into executable Cypher.
+- Prompt-injection resistant system prompts treating retrieved passages as untrusted data.
+- Placeholder API keys are ignored safely; `.env` and `frontend/.env.local` are excluded from Git.
+- Image-only scanned PDFs without embedded text require OCR and are rejected cleanly.
 - Public cloud deployment (Vercel + Python backend + Neo4j AuraDB Free) is pending credential setup.
-- Controlled HotpotQA corpus is designed for reproducible multi-hop benchmarking, not open-web search.
-- Upcoming milestones: multi-step question decomposition runner, PDF/TXT document upload, full scientific benchmark tables with Recharts visualizations, and GitHub Actions CI.
 
 ---
 

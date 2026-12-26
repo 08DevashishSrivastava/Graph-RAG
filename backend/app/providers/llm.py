@@ -140,32 +140,84 @@ class OllamaProvider(LLMProvider):
 
 
 class MockLLMProvider(LLMProvider):
-    """Deterministic mock provider for unit tests and offline verification."""
+    """Deterministic local extractive provider when no external LLM API key is configured.
+
+    Instead of returning a blank stub, it extracts the best-matching factual sentences
+    directly from the retrieved Neo4j evidence passages and cites their real chunk IDs.
+    """
 
     @property
     def model_id(self) -> str:
-        return "mock:deterministic-v1"
+        return "local-extractive:v1"
 
     def generate(self, system_prompt: str, user_prompt: str, json_mode: bool = False) -> tuple[str, TokenUsage]:
         if json_mode and "entities" in system_prompt.lower():
             return json.dumps({"entities": [], "relations": []}), TokenUsage(input_tokens=10, output_tokens=5, total_tokens=15)
         if json_mode and "sub_questions" in system_prompt.lower():
             return json.dumps({"sub_questions": []}), TokenUsage(input_tokens=10, output_tokens=5, total_tokens=15)
-        if json_mode:
+        if json_mode and "Evidence Passages:" in user_prompt:
+            import re
+
+            q_match = re.search(r"Question:\s*(.+?)\n\nEvidence Passages:", user_prompt, re.S)
+            question = q_match.group(1).strip() if q_match else ""
+            q_tokens = {
+                t for t in re.findall(r"[a-z0-9]+", question.lower())
+                if len(t) > 2 and t not in {"the", "and", "for", "how", "what", "who", "where", "when", "why", "was", "are", "does", "did", "with"}
+            }
+
+            evidence_part = user_prompt.split("Evidence Passages:\n", 1)[1]
+            blocks = re.findall(r"\[([^\]]+)\]\s*\(([^)]*)\)\n(.+?)(?=\n\n\[|\Z)", evidence_part, re.S)
+
+            scored: list[tuple[int, str, str]] = []
+            for cid, _title, body in blocks:
+                sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body.strip()) if s.strip()]
+                for s in sents:
+                    stoks = set(re.findall(r"[a-z0-9]+", s.lower()))
+                    overlap = sum(1 for qt in q_tokens if qt in stoks or any(st.startswith(qt[:3]) for st in stoks if len(qt) >= 3))
+                    scored.append((overlap, cid.strip(), s))
+
+            scored.sort(key=lambda x: x[0], reverse=True)
+            chosen: list[str] = []
+            cites: list[str] = []
+            for overlap, cid, sent in scored[:2]:
+                if sent not in chosen:
+                    chosen.append(sent)
+                if cid not in cites:
+                    cites.append(cid)
+
+            if chosen:
+                return json.dumps(
+                    {
+                        "answer": " ".join(chosen),
+                        "citations": cites,
+                        "evidence_status": "sufficient" if scored and scored[0][0] >= 1 else "partial",
+                    }
+                ), TokenUsage(input_tokens=len(user_prompt) // 4, output_tokens=len(" ".join(chosen)) // 4, total_tokens=(len(user_prompt) + len(" ".join(chosen))) // 4)
+
             return json.dumps(
                 {
-                    "answer": "Insufficient evidence in mock mode to produce a factual answer.",
+                    "answer": "No matching passages were retrieved from the indexed corpus.",
                     "citations": [],
                     "evidence_status": "insufficient",
                 }
             ), TokenUsage(input_tokens=10, output_tokens=15, total_tokens=25)
-        return "Mock response.", TokenUsage(input_tokens=10, output_tokens=5, total_tokens=15)
+        return "Local extractive mode active.", TokenUsage(input_tokens=10, output_tokens=5, total_tokens=15)
+
+
+def _is_real_key(key: str) -> bool:
+    cleaned = (key or "").strip()
+    if not cleaned:
+        return False
+    lower = cleaned.lower()
+    if lower.startswith("your_") or lower.startswith("change-me") or "api_key_here" in lower:
+        return False
+    return True
 
 
 def get_llm_provider(settings: Settings) -> LLMProvider:
-    if settings.llm_provider == "gemini" and settings.gemini_api_key:
+    if settings.llm_provider == "gemini" and _is_real_key(settings.gemini_api_key):
         return GeminiProvider(settings.gemini_api_key, settings.gemini_model)
-    if settings.llm_provider == "groq" and settings.groq_api_key:
+    if settings.llm_provider == "groq" and _is_real_key(settings.groq_api_key):
         return GroqProvider(settings.groq_api_key, settings.groq_model)
     if settings.llm_provider == "ollama":
         return OllamaProvider(settings.ollama_base_url, settings.ollama_model)

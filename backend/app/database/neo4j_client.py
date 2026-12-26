@@ -174,6 +174,7 @@ class Neo4jClient:
     def vector_search(self, query_embedding: list[float], top_k: int) -> tuple[list[ChunkRecord], str | None]:
         """Use modern Cypher SEARCH clause (Neo4j 2026.01+). Reports incompatibility if unsupported."""
         modern_query = """
+        CYPHER 25
         MATCH (c:Chunk)
         SEARCH c IN (VECTOR INDEX chunk_embedding_idx FOR $embedding LIMIT $top_k)
         SCORE AS score
@@ -208,6 +209,20 @@ class Neo4jClient:
                 return [], f"vector_search_error: {type(exc).__name__}"
 
     def search_entities_fulltext(self, query_text: str, limit: int = 10) -> list[dict[str, Any]]:
+        import re
+
+        tokens = [
+            t for t in re.findall(r"[A-Za-z0-9]+", query_text or "")
+            if len(t) >= 2 and t.lower() not in {
+                "the", "and", "for", "that", "this", "with", "from", "are", "was",
+                "were", "how", "what", "who", "where", "when", "why", "which",
+                "does", "did", "can", "into", "about", "born", "work", "worked",
+                "country", "city", "location", "located", "in", "of", "to", "is",
+            }
+        ]
+        if not tokens:
+            return []
+        safe_query = " OR ".join(tokens[:10])
         cypher = """
         CALL db.index.fulltext.queryNodes('entity_fulltext_idx', $query_text) YIELD node, score
         RETURN node.id AS id, node.name AS name, node.normalized_name AS normalized_name,
@@ -217,7 +232,7 @@ class Neo4jClient:
         """
         try:
             with self.connect().session(database=self.settings.neo4j_database) as session:
-                records = session.run(cypher, query_text=query_text, limit=limit)
+                records = session.run(cypher, query_text=safe_query, limit=limit)
                 return [dict(r) for r in records]
         except Exception as exc:
             logger.warning("Fulltext entity search failed: %s", exc)
@@ -376,3 +391,19 @@ class Neo4jClient:
                     }
                 )
         return {"nodes": list(nodes.values()), "edges": edges}
+
+    def list_documents(self, limit: int = 100) -> list[dict[str, Any]]:
+        cypher = """
+        MATCH (d:Document)
+        OPTIONAL MATCH (d)-[:HAS_CHUNK]->(c:Chunk)
+        RETURN d.id AS id, d.title AS title, d.source AS source,
+               d.content_hash AS content_hash, count(c) AS chunk_count
+        ORDER BY CASE WHEN d.source = 'user_upload' THEN 0 ELSE 1 END, d.title ASC
+        LIMIT $limit
+        """
+        try:
+            with self.connect().session(database=self.settings.neo4j_database) as session:
+                return [dict(r) for r in session.run(cypher, limit=limit)]
+        except Exception as exc:
+            logger.warning("List documents query failed: %s", exc)
+            return []

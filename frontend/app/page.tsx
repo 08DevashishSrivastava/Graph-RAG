@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiGet } from "@/lib/api";
 import { Hero3DGraph } from "@/components/graph/Hero3DGraph";
+import { DemoWalkthrough } from "@/components/layout/DemoWalkthrough";
 
 interface HealthData {
   status: string;
@@ -203,6 +204,9 @@ export default function OverviewPage() {
           </div>
         </section>
       )}
+
+      {/* Interactive Demo Walkthrough */}
+      <DemoWalkthrough />
 
       {/* Subtle Giant Wordmark Footer */}
       <footer className="px-6 md:px-12 py-16 text-center overflow-hidden">

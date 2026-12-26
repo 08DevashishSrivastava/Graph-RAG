@@ -65,10 +65,23 @@ def generate_grounded_answer(
             status = "partial"
         return answer, valid_cites, status, usage  # type: ignore[return-value]
     except Exception as exc:
-        logger.warning("Answer generation failed: %s", exc)
-        return (
-            f"Unable to generate answer due to provider error: {type(exc).__name__}",
-            [],
-            "insufficient",
-            TokenUsage(),
-        )
+        logger.warning("Answer generation failed (%s); falling back to local extractive mode.", exc)
+        from app.providers.llm import MockLLMProvider
+
+        try:
+            raw, usage = MockLLMProvider().generate(ANSWER_SYSTEM_PROMPT, user_prompt, json_mode=True)
+            parsed = json.loads(raw)
+            answer = str(parsed.get("answer") or "").strip() or "No answer generated."
+            raw_cites = parsed.get("citations") or []
+            valid_cites = [cid for cid in raw_cites if isinstance(cid, str) and cid in valid_ids]
+            status = str(parsed.get("evidence_status") or "partial").lower()
+            if status not in {"sufficient", "partial", "insufficient", "conflicting"}:
+                status = "partial"
+            return answer, valid_cites, status, usage  # type: ignore[return-value]
+        except Exception:
+            return (
+                f"Unable to generate answer due to provider error: {type(exc).__name__}",
+                [],
+                "insufficient",
+                TokenUsage(),
+            )
