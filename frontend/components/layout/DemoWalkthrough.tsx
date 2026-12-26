@@ -144,14 +144,14 @@ export function DemoWalkthrough() {
   return (
     <section
       id="demo"
-      className="border-b border-[rgba(233,226,211,0.14)] bg-[#070605] px-6 md:px-12 py-16 md:py-24"
+      className="border-b border-[rgba(233,226,211,0.14)] bg-[#070605] px-4 sm:px-6 md:px-12 py-12 sm:py-16 md:py-24"
     >
       <div className="max-w-6xl space-y-10">
         {/* Section header */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-3">
             <div className="nr-label">05 · Interactive Demo Walkthrough</div>
-            <h2 className="nr-serif font-light text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[0.95] tracking-[-0.03em] text-[#E9E2D3]">
+            <h2 className="nr-serif font-light text-[clamp(2rem,5.5vw,4.5rem)] leading-[0.95] tracking-[-0.03em] text-[#E9E2D3]">
               How It <span className="text-[#E0A04A]">Works.</span>
             </h2>
           </div>
@@ -190,12 +190,12 @@ export function DemoWalkthrough() {
 
           {/* Main stage body */}
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-5 p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-[rgba(233,226,211,0.14)] flex flex-col justify-between gap-8">
-              <div className="space-y-4">
-                <div className="nr-serif text-6xl font-light text-[#E0A04A]/85 leading-none">
+            <div className="lg:col-span-5 p-5 sm:p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-[rgba(233,226,211,0.14)] flex flex-col justify-between gap-6 sm:gap-8">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="nr-serif text-4xl sm:text-6xl font-light text-[#E0A04A]/85 leading-none">
                   {step.num}
                 </div>
-                <h3 className="nr-serif text-3xl md:text-4xl font-light text-[#E9E2D3] leading-[1.08]">
+                <h3 className="nr-serif text-2xl sm:text-3xl md:text-4xl font-light text-[#E9E2D3] leading-[1.08]">
                   {step.title}
                 </h3>
                 <p className="text-sm text-[#A8A196] leading-[1.75]">
@@ -207,11 +207,11 @@ export function DemoWalkthrough() {
               </Link>
             </div>
 
-            <div className="lg:col-span-7 p-8 md:p-10 bg-[#070605] flex flex-col justify-center">
-              <div className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#A8A196] mb-4">
+            <div className="lg:col-span-7 p-5 sm:p-8 md:p-10 bg-[#070605] flex flex-col justify-center">
+              <div className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#A8A196] mb-3 sm:mb-4">
                 Real Output Trace
               </div>
-              <div className="border border-[rgba(233,226,211,0.12)] bg-[#0E0C0A] p-6 space-y-2.5 font-mono text-xs md:text-[13px] leading-relaxed">
+              <div className="border border-[rgba(233,226,211,0.12)] bg-[#0E0C0A] p-4 sm:p-6 space-y-2 font-mono text-[11px] sm:text-xs md:text-[13px] leading-relaxed overflow-x-auto">
                 {step.terminal.map((line, i) => (
                   <div
                     key={`${active}-${i}`}

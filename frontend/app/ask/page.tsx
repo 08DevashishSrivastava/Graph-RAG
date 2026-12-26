@@ -99,15 +99,15 @@ export default function AskPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="relative border-b border-[rgba(233,226,211,0.14)] px-6 md:px-12 py-14 overflow-hidden">
+      <header className="relative border-b border-[rgba(233,226,211,0.14)] px-4 sm:px-6 md:px-12 py-8 sm:py-14 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-10 size-[380px] rounded-full opacity-15 blur-3xl"
           style={{ background: "radial-gradient(circle, #B04A5C 0%, transparent 70%)" }}
         />
         <div className="relative z-10 max-w-4xl">
-          <div className="nr-label mb-3">02 · Live Grounded Query Engine</div>
-          <h1 className="nr-serif font-light text-[clamp(3rem,7vw,6.2rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
+          <div className="nr-label mb-2 sm:mb-3">02 · Live Grounded Query Engine</div>
+          <h1 className="nr-serif font-light text-[clamp(2.4rem,7vw,6.2rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
             Ask the <span className="text-[#E0A04A]">Graph.</span>
           </h1>
           <p className="text-sm text-[#A8A196] mt-4 max-w-xl leading-relaxed">
@@ -119,7 +119,7 @@ export default function AskPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="border-b border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/75 px-6 md:px-12 py-10 space-y-6"
+        className="border-b border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/75 px-4 sm:px-6 md:px-12 py-6 sm:py-10 space-y-5 sm:space-y-6"
       >
         <div className="max-w-4xl space-y-6">
           <DocumentUploadPanel compact />
@@ -145,14 +145,14 @@ export default function AskPage() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex border border-[rgba(233,226,211,0.18)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <div className="grid grid-cols-3 sm:flex border border-[rgba(233,226,211,0.18)] w-full sm:w-auto">
               {MODES.map((m, idx) => (
                 <button
                   type="button"
                   key={m.id}
                   onClick={() => setMode(m.id)}
-                  className={`h-12 px-5 text-[11px] uppercase tracking-[0.22em] transition-colors ${
+                  className={`h-11 sm:h-12 px-2 sm:px-5 text-[9px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.22em] transition-colors ${
                     idx > 0 ? "border-l border-[rgba(233,226,211,0.18)]" : ""
                   } ${
                     mode === m.id
@@ -168,7 +168,7 @@ export default function AskPage() {
             <button
               type="submit"
               disabled={loading}
-              className="nr-btn nr-btn-primary disabled:opacity-50"
+              className="nr-btn nr-btn-primary w-full sm:w-auto disabled:opacity-50"
             >
               {loading ? "Processing Live..." : "Submit Inquiry"}
             </button>
@@ -222,9 +222,9 @@ export default function AskPage() {
       )}
 
       {result && (
-        <div className="max-w-5xl px-6 md:px-12 py-12 space-y-10">
+        <div className="max-w-5xl px-4 sm:px-6 md:px-12 py-8 sm:py-12 space-y-6 sm:space-y-10">
           {/* Final Answer */}
-          <div className="border border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/85 p-8 space-y-5">
+          <div className="border border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/85 p-5 sm:p-8 space-y-4 sm:space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(233,226,211,0.14)] pb-4">
               <span className="nr-label">Final Grounded Answer</span>
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em]">

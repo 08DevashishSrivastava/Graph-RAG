@@ -76,10 +76,10 @@ export default function GraphPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-[rgba(233,226,211,0.14)] px-6 md:px-12 py-14 flex flex-wrap items-end justify-between gap-4">
+      <header className="border-b border-[rgba(233,226,211,0.14)] px-4 sm:px-6 md:px-12 py-8 sm:py-14 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="nr-label mb-3">04 · Interactive Topology &amp; Global Earth</div>
-          <h1 className="nr-serif font-light text-[clamp(3rem,7vw,6rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
+          <div className="nr-label mb-2 sm:mb-3">04 · Interactive Topology &amp; Global Earth</div>
+          <h1 className="nr-serif font-light text-[clamp(2.4rem,7vw,6rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
             Graph <span className="text-[#E0A04A]">Explorer.</span>
           </h1>
           <p className="text-sm text-[#A8A196] mt-3 max-w-2xl">
@@ -95,15 +95,15 @@ export default function GraphPage() {
       {/* Query-to-Graph Bar */}
       <form
         onSubmit={handleQuery}
-        className="border-b border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/75 px-6 md:px-12 py-6 flex flex-wrap items-center gap-3"
+        className="border-b border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/75 px-4 sm:px-6 md:px-12 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center gap-3"
       >
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Type any question to rebuild the graph & locate on Earth..."
-          className="flex-1 min-w-[240px] h-12 border border-[rgba(233,226,211,0.18)] bg-[#070605] px-4 text-sm text-[#E9E2D3] placeholder:text-[#A8A196]/50 outline-none focus:border-[#E0A04A]"
+          className="flex-1 min-w-0 w-full h-11 sm:h-12 border border-[rgba(233,226,211,0.18)] bg-[#070605] px-4 text-sm text-[#E9E2D3] placeholder:text-[#A8A196]/50 outline-none focus:border-[#E0A04A]"
         />
-        <button type="submit" disabled={loading} className="nr-btn nr-btn-primary disabled:opacity-50">
+        <button type="submit" disabled={loading} className="nr-btn nr-btn-primary w-full sm:w-auto disabled:opacity-50">
           {loading ? "Building..." : "Build Graph"}
         </button>
         {activeQuery && (
@@ -127,20 +127,20 @@ export default function GraphPage() {
       )}
 
       {/* Side-by-side Knowledge Graph + 3D Global Earth */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 px-6 md:px-12 py-10">
-        <div className="xl:col-span-7">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 px-4 sm:px-6 md:px-12 py-6 sm:py-10">
+        <div className="xl:col-span-7 min-w-0">
           <DynamicSubgraph
             nodes={nodes}
             edges={edges}
-            height={500}
+            height={360}
             title={activeQuery ? "Query Knowledge Graph" : "Full Neo4j Knowledge Graph"}
           />
         </div>
-        <div className="xl:col-span-5">
+        <div className="xl:col-span-5 min-w-0">
           <GlobalEarthMap
             entities={nodes}
             extraText={answerText}
-            height={500}
+            height={360}
             title="Global Earth Locations"
           />
         </div>

@@ -42,9 +42,9 @@ export default function KnowledgeBasePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-[rgba(233,226,211,0.14)] px-6 md:px-12 py-14">
-        <div className="nr-label mb-3">05 · Shared Corpus &amp; Uploads</div>
-        <h1 className="nr-serif font-light text-[clamp(3rem,7vw,6rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
+      <header className="border-b border-[rgba(233,226,211,0.14)] px-4 sm:px-6 md:px-12 py-8 sm:py-14">
+        <div className="nr-label mb-2 sm:mb-3">05 · Shared Corpus &amp; Uploads</div>
+        <h1 className="nr-serif font-light text-[clamp(2.4rem,7vw,6rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
           The <span className="text-[#E0A04A]">Corpus.</span>
         </h1>
       </header>
@@ -53,14 +53,14 @@ export default function KnowledgeBasePage() {
         {rows.map((r, idx) => (
           <div
             key={r.label}
-            className={`px-6 md:px-10 py-10 ${
+            className={`px-4 sm:px-6 md:px-10 py-6 sm:py-10 ${
               idx < 3 ? "border-r border-[rgba(233,226,211,0.14)]" : ""
             }`}
           >
-            <div className="text-[10px] uppercase tracking-[0.34em] text-[#A8A196]">
+            <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.34em] text-[#A8A196]">
               {r.label}
             </div>
-            <div className="nr-serif text-5xl font-light text-[#E9E2D3] mt-3 tabular-nums">
+            <div className="nr-serif text-3xl sm:text-5xl font-light text-[#E9E2D3] mt-2 sm:mt-3 tabular-nums">
               {r.value}
             </div>
           </div>

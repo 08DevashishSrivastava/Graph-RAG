@@ -101,7 +101,7 @@ export function Hero3DGraph() {
   }, []);
 
   return (
-    <div className="relative flex items-center justify-center w-full h-[300px] border border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/80 overflow-hidden">
+    <div className="relative flex items-center justify-center w-full h-[240px] sm:h-[300px] border border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/80 overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -110,8 +110,8 @@ export function Hero3DGraph() {
             "radial-gradient(circle at center, rgba(224,160,74,0.14) 0%, rgba(157,181,166,0.05) 45%, transparent 72%)",
         }}
       />
-      <canvas ref={canvasRef} width={360} height={300} className="relative z-10" />
-      <div className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-[0.26em] text-[#E0A04A] border border-[rgba(233,226,211,0.14)] bg-[#070605]/85 px-2.5 py-1">
+      <canvas ref={canvasRef} width={360} height={300} className="relative z-10 w-full max-w-[360px] h-full object-contain" />
+      <div className="absolute bottom-2.5 left-2.5 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#E0A04A] border border-[rgba(233,226,211,0.14)] bg-[#070605]/85 px-2 py-1">
         Graph Topology · Live
       </div>
     </div>

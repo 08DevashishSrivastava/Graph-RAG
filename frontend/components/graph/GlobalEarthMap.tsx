@@ -446,13 +446,13 @@ export function GlobalEarthMap({
         </div>
       )}
 
-      <div className="relative flex items-center justify-center bg-[#070605]">
+      <div className="relative flex items-center justify-center bg-[#070605] overflow-hidden">
         <canvas
           ref={canvasRef}
           width={520}
           height={height}
-          className="w-full max-w-[520px] cursor-grab active:cursor-grabbing"
-          style={{ height }}
+          className="w-full max-w-full cursor-grab active:cursor-grabbing aspect-[4/3] sm:aspect-auto"
+          style={{ maxHeight: height }}
           onPointerDown={(e) => {
             rotRef.current.dragging = true;
             rotRef.current.lastX = e.clientX;

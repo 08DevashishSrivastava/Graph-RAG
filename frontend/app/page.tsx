@@ -46,7 +46,7 @@ export default function OverviewPage() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Noir Hero */}
-      <section className="relative border-b border-[rgba(233,226,211,0.14)] px-6 md:px-12 py-16 md:py-24 overflow-hidden">
+      <section className="relative border-b border-[rgba(233,226,211,0.14)] px-4 sm:px-6 md:px-12 py-10 sm:py-16 md:py-24 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 right-0 size-[520px] rounded-full opacity-20 blur-3xl"
@@ -61,9 +61,9 @@ export default function OverviewPage() {
         <div className="relative z-10 max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7 space-y-6">
             <div className="nr-label">01 · Explainable Multi-Hop GraphRAG</div>
-            <h1 className="nr-serif font-light text-[clamp(3.6rem,8.5vw,7.5rem)] leading-[0.86] tracking-[-0.04em] text-[#E9E2D3]">
+            <h1 className="nr-serif font-light text-[clamp(2.5rem,8.5vw,7.5rem)] leading-[0.88] tracking-[-0.04em] text-[#E9E2D3]">
               Beyond
-              <span className="block text-[#E0A04A] pl-[0.3em]">Retrieval.</span>
+              <span className="block text-[#E0A04A] pl-[0.18em] sm:pl-[0.3em]">Retrieval.</span>
             </h1>
             <p className="text-sm md:text-base text-[#A8A196] leading-[1.7] max-w-xl font-light">
               Transform unstructured documents into a connected knowledge graph. Combine
@@ -100,14 +100,14 @@ export default function OverviewPage() {
         {metrics.map((m, idx) => (
           <div
             key={m.label}
-            className={`px-6 md:px-10 py-10 ${
+            className={`px-4 sm:px-6 md:px-10 py-6 sm:py-10 ${
               idx < 3 ? "border-r border-[rgba(233,226,211,0.14)]" : ""
             } ${idx < 2 ? "border-b lg:border-b-0 border-[rgba(233,226,211,0.14)]" : ""}`}
           >
-            <div className="text-[10px] uppercase tracking-[0.34em] text-[#A8A196]">
+            <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.34em] text-[#A8A196]">
               {m.label}
             </div>
-            <div className="nr-serif text-5xl md:text-6xl font-light text-[#E9E2D3] mt-3 tabular-nums">
+            <div className="nr-serif text-3xl sm:text-5xl md:text-6xl font-light text-[#E9E2D3] mt-2 sm:mt-3 tabular-nums">
               {m.value}
             </div>
           </div>
@@ -209,10 +209,10 @@ export default function OverviewPage() {
       <DemoWalkthrough />
 
       {/* Subtle Giant Wordmark Footer */}
-      <footer className="px-6 md:px-12 py-16 text-center overflow-hidden">
+      <footer className="px-4 sm:px-6 md:px-12 py-10 sm:py-16 text-center overflow-hidden">
         <div
           aria-hidden="true"
-          className="nr-serif font-light text-[clamp(4rem,13vw,11rem)] leading-[0.82] tracking-[-0.04em] select-none"
+          className="nr-serif font-light text-[clamp(2.4rem,13vw,11rem)] leading-[0.82] tracking-[-0.04em] select-none"
           style={{
             background: "linear-gradient(180deg, rgba(233,226,211,0.16) 0%, rgba(224,160,74,0.42) 100%)",
             WebkitBackgroundClip: "text",

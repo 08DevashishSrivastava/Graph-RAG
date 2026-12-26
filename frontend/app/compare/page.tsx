@@ -57,16 +57,16 @@ export default function ComparePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-[rgba(233,226,211,0.14)] px-6 md:px-12 py-14">
-        <div className="nr-label mb-3">03 · Side-by-Side Benchmark</div>
-        <h1 className="nr-serif font-light text-[clamp(3rem,7vw,6rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
+      <header className="border-b border-[rgba(233,226,211,0.14)] px-4 sm:px-6 md:px-12 py-8 sm:py-14">
+        <div className="nr-label mb-2 sm:mb-3">03 · Side-by-Side Benchmark</div>
+        <h1 className="nr-serif font-light text-[clamp(2.4rem,7vw,6rem)] leading-[0.9] tracking-[-0.035em] text-[#E9E2D3]">
           Compare <span className="text-[#E0A04A]">Systems.</span>
         </h1>
       </header>
 
       <form
         onSubmit={onCompare}
-        className="border-b border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/75 px-6 md:px-12 py-10 space-y-5"
+        className="border-b border-[rgba(233,226,211,0.14)] bg-[#0E0C0A]/75 px-4 sm:px-6 md:px-12 py-6 sm:py-10 space-y-4 sm:space-y-5"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl">
           <div>
