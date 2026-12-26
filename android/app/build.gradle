@@ -15,9 +15,6 @@ android {
     }
 
     buildTypes {
-        debug {
-            debuggable false
-        }
         release {
             minifyEnabled false
         }
