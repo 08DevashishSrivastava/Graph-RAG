@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogOut } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthContext";
+import { InstallAppButton } from "@/components/layout/InstallAppButton";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", num: "01" },
@@ -12,11 +15,12 @@ const NAV_ITEMS = [
   { href: "/evaluation", label: "Evaluation", num: "06" },
   { href: "/settings", label: "Settings", num: "07" },
   { href: "/about", label: "Manifesto", num: "08" },
-  { href: "/login", label: "Access", num: "09" },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { session, signOut } = useAuth();
+
   return (
     <aside className="relative z-20 w-60 shrink-0 min-h-screen flex flex-col border-r border-[rgba(233,226,211,0.14)] bg-[#070605]/85 backdrop-blur-sm">
       <Link
@@ -53,16 +57,23 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="p-6 border-t border-[rgba(233,226,211,0.14)]">
-        <div className="text-[10px] uppercase tracking-[0.34em] text-[#A8A196]">
-          Maison Engine
-        </div>
-        <div className="mt-2 flex items-center gap-2.5">
-          <span className="size-1.5 rounded-full bg-[#E0A04A] inline-block" />
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#E9E2D3]">
-            Localhost · Noir
-          </span>
-        </div>
+      <div className="p-5 border-t border-[rgba(233,226,211,0.14)] space-y-3">
+        <InstallAppButton />
+        {session && (
+          <div className="space-y-2">
+            <div className="text-[10px] font-mono text-[#A8A196] truncate">
+              {session.email}
+            </div>
+            <button
+              type="button"
+              onClick={signOut}
+              className="w-full h-9 border border-[rgba(233,226,211,0.16)] text-[10px] uppercase tracking-[0.22em] text-[#A8A196] flex items-center justify-center gap-2 hover:border-[#B04A5C] hover:text-[#B04A5C] transition-colors"
+            >
+              <LogOut className="size-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        )}
       </div>
     </aside>
   );
