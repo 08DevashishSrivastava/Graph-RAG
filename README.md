@@ -10,12 +10,17 @@
 
 *An Explainable Multi-Hop Graph Retrieval-Augmented Generation (GraphRAG) Platform with PDF Scanning, Query-Built Graphs, and Interactive 3D Global Earth*
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-E0A04A?style=flat-square&labelColor=070605)](https://graph-rag-w4bj.vercel.app/)
 [![Python](https://img.shields.io/badge/Python-3.12-E0A04A?style=flat-square&labelColor=070605)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Modular_Monolith-E0A04A?style=flat-square&labelColor=070605)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-15_App_Router-E9E2D3?style=flat-square&labelColor=070605)](https://nextjs.org/)
 [![Neo4j](https://img.shields.io/badge/Neo4j-2026_CYPHER_25-9DB5A6?style=flat-square&labelColor=070605)](https://neo4j.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth_&_Locations-B04A5C?style=flat-square&labelColor=070605)](https://supabase.com/)
 [![Tests](https://img.shields.io/badge/pytest-7%2F7_passing-9DB5A6?style=flat-square&labelColor=070605)](#verified-local-test-results)
+
+### Live Demo
+
+**[NexusGraph — Beyond Retrieval. Connected Intelligence.](https://graph-rag-w4bj.vercel.app/)**
 
 <br />
 
