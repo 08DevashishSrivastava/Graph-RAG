@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# Data & Caches (keep directory structure)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+data/evaluation/*
+!data/evaluation/.gitkeep
+results/*
+!results/.gitkeep
+!results/latest/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Local model cache
+model_cache/
+backend/data/

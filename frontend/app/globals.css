@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nr-black: #070605;
+  --nr-ink: #0E0C0A;
+  --nr-bone: #E9E2D3;
+  --nr-mute: #A8A196;
+  --nr-amber: #E0A04A;
+  --nr-line: rgba(233, 226, 211, 0.14);
+  --nr-sage: #9DB5A6;
+  --nr-rose: #B04A5C;
+  --nr-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+html,
+body {
+  background-color: var(--nr-black);
+  color: var(--nr-bone);
+  font-family: "Helvetica Neue", "Inter", ui-sans-serif, system-ui, Arial, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nr-serif {
+  font-family: "Cormorant Garamond", "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-style: italic;
+}
+
+.nr-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--nr-amber);
+}
+
+.nr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 28px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  border-radius: 0px;
+  transition: background-color 420ms var(--nr-out), color 420ms var(--nr-out), border-color 420ms var(--nr-out);
+}
+
+.nr-btn-primary {
+  background-color: var(--nr-amber);
+  color: var(--nr-black);
+  border: 1px solid var(--nr-amber);
+}
+
+.nr-btn-primary:hover {
+  background-color: var(--nr-bone);
+  border-color: var(--nr-bone);
+  color: var(--nr-black);
+}
+
+.nr-btn-ghost {
+  background-color: transparent;
+  color: var(--nr-bone);
+  border: 1px solid var(--nr-line);
+}
+
+.nr-btn-ghost:hover {
+  border-color: var(--nr-amber);
+  color: var(--nr-amber);
+}
+
+@keyframes nrFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-nr-float {
+  animation: nrFloat 5.2s var(--nr-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nr-float {
+    animation: none;
+  }
+}
