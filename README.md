@@ -3,6 +3,7 @@
 <img src="frontend/public/hero-graph.jpg" alt="NexusGraph AI — 3D Knowledge Graph Architecture" width="100%" />
 
 <br />
+demo link - https://graph-rag-7bcg.vercel.app/
 
 # NexusGraph AI
 
